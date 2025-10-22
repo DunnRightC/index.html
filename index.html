@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunn Right Creations — Christmas Light Estimator (V10.6a)</title>
+<meta name="description" content="Instant Christmas light estimate by Dunn Right Creations (DFW). Priced per foot with 12-inch spacing.">
+<style>
+  :root{
+    --bg:#0b1220; --card:#121a2b; --muted:#9fb0d1; --text:#e9f0ff; --accent:#4da3ff; --accent2:#53e0a4;
+    --border:#22304d; --gold:#ffd55e; --xmas-red:#d24b4b; --xmas-green:#2fb86f; --badge:#2b3b5e;
+    --tooltip:#0f1a33; --tooltip-border:#2a3b62;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif;min-height:100%}
+  a{color:var(--accent)}
+  header{max-width:1100px;margin:0 auto;padding:20px 16px 0;text-align:left;position:relative}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand h1{margin:0;font-size:clamp(18px,3vw,24px)}
+  .tag{font-size:12px;color:var(--muted)}
+  .slogan{color:var(--gold);font-size:13px;margin-top:4px}
+  .lights{width:100%;height:20px;margin-top:10px;background:radial-gradient(circle at 10px 10px, var(--xmas-red) 0 4px, transparent 5px),radial-gradient(circle at 40px 10px, var(--xmas-green) 0 4px, transparent 5px),radial-gradient(circle at 70px 10px, #4da3ff 0 4px, transparent 5px);background-size:90px 20px;background-repeat:repeat-x;opacity:.9;filter:drop-shadow(0 0 6px rgba(255,255,255,.15));border-bottom:1px solid var(--border);}
+  body::before, body::after{content:"";position:fixed;left:0;right:0;top:0;bottom:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff 1px, transparent 1px), radial-gradient(#fff 1px, transparent 1px);background-size: 3px 3px, 2px 2px; background-position:0 0, 25px 25px; animation:snow 18s linear infinite;}
+  body::after{opacity:.10;animation-duration:28s}
+  @keyframes snow{to{background-position:0 1000px,25px 1025px}}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:980px){.wrap{grid-template-columns:560px 1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+  h2{margin:0 0 10px 0;font-size:clamp(18px,3.2vw,22px)}
+  h3{margin:14px 0 8px 0;font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  label{display:block;font-size:14px;margin:10px 0 6px;color:#cfe0ff}
+  input,select,button,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#0e1627;color:#e9f0ff;font-size:14px;outline:none;}
+  textarea{min-height:110px;resize:vertical}
+  input[type="number"]{appearance:textfield}
+  input::placeholder,textarea::placeholder{color:#9ab0d4}
+  .req-star{color:#ff4d4d;margin-left:6px;font-weight:700}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .muted{color:var(--muted);font-size:12px}
+  .total{font-size:28px;font-weight:700}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);cursor:pointer;transition:transform .03s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--xmas-green);color:#072214;border-color:transparent;font-weight:700}
+  .btn-outline{background:transparent;color:var(--text)}
+  .btn-success{background:var(--xmas-red);color:#2b0707;border-color:transparent;font-weight:700}
+  .right-sticky{position:sticky;top:12px;height:fit-content}
+  .notice{background:#3b2b00;border:1px solid #705300;color:var(--gold);border-radius:10px;padding:10px;font-size:12.5px}
+  .req-star{color:#ff4d4d}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+      <path d="M5 12c3-6 11-6 14 0" stroke="#53e0a4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M5 12c3 6 11 6 14 0" stroke="#4da3ff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="7" cy="12" r="1.5" fill="#53e0a4"/><circle cx="12" cy="12" r="1.5" fill="#4da3ff"/><circle cx="17" cy="12" r="1.5" fill="#53e0a4"/>
+    </svg>
+    <div>
+      <h1>Dunn Right Creations — Christmas Light Estimator</h1>
+      <div class="tag">DFW, TX • Per-foot pricing • 12&quot; bulb spacing</div>
+      <div class="slogan">✨ Shine Bright. Dunn Right. ✨</div>
+    </div>
+  </div>
+  <div class="lights"></div>
+</header>
+
+<div class="wrap">
+  <section class="card">
+    <h2>🎄 Project Details</h2>
+    <div class="notice">This is a quick estimator — attach photos for an accurate quote!</div>
+
+    <h3>💡 Already Have Lights?</h3>
+    <label><input type="checkbox" id="install_only"> I already have lights and only need installation</label>
+    <p class="muted">Roofline $3.00/ft • Steep or 2-story $3.50/ft</p>
+
+    <h3>Contact <span class="req-star">*</span></h3>
+    <div class="row">
+      <div><label>Name</label><input id="name" required></div>
+      <div><label>Phone</label><input id="phone" required></div>
+    </div>
+    <div class="row">
+      <div><label>Email</label><input id="email" required></div>
+      <div><label>ZIP</label><input id="zip" required></div>
+    </div>
+    <label>Address (optional)</label>
+    <input id="address">
+
+    <h3>Photos of Your Home <span class="req-star">*</span></h3>
+    <input id="photos" type="file" multiple accept="image/*">
+    <div id="photoThumbs"></div>
+
+    <h3>Describe what you’d like lit up <span class="req-star">*</span></h3>
+    <textarea id="description" placeholder="Example: roofline, two trees, windows, driveway stakes..." required></textarea>
+
+    <h3>Linear Footage (optional)</h3>
+    <div class="row">
+      <div><label>Roofline (ft)</label><input id="roof_ft" type="number" value="0"></div>
+      <div><label>Ridge / 2-story (ft)</label><input id="ridge_ft" type="number" value="0"></div>
+    </div>
+  </section>
+
+  <aside class="card right-sticky">
+    <h2>🎁 Estimate Summary</h2>
+    <p>Subtotal: <b id="subtotal">$0.00</b><br>New Customer Discount: <b id="newdisc">$0.00</b><br>Promo Discount: <b id="promodisc">$0.00</b></p>
+    <h3>Total</h3><h1 id="grand">$0.00</h1>
+    <button class="btn btn-primary" id="requestBtn">Request Estimate</button>
+  </aside>
+</div>
+
+<script>
+const pricing={roof:5.5,ridge:6.5,install_roof:3,install_ridge:3.5,newDisc:5,promoKey:"NEIGHBOR10",promo:10};
+function money(v){return v.toLocaleString(undefined,{style:"currency",currency:"USD"})}
+function recalc(){
+ let roof=+document.getElementById('roof_ft').value||0;
+ let ridge=+document.getElementById('ridge_ft').value||0;
+ let install=document.getElementById('install_only').checked;
+ let subtotal=(install?(roof*pricing.install_roof+ridge*pricing.install_ridge):(roof*pricing.roof+ridge*pricing.ridge));
+ let newDisc=subtotal*(pricing.newDisc/100);
+ let grand=subtotal-newDisc;
+ document.getElementById('subtotal').textContent=money(subtotal);
+ document.getElementById('newdisc').textContent="-"+money(newDisc);
+ document.getElementById('promodisc').textContent="-$0.00";
+ document.getElementById('grand').textContent=money(grand);
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',recalc));
+document.getElementById('requestBtn').onclick=()=>{
+ let n=document.getElementById('name').value;
+ let d=document.getElementById('description').value;
+ let g=document.getElementById('grand').textContent;
+ let body=`Estimate Request\nName: ${n}\nDescription: ${d}\nTotal Estimate: ${g}`;
+ window.location.href=`mailto:dunnrightcreations1@gmail.com?subject=Christmas Light Estimate&body=${encodeURIComponent(body)}`;
+};
+</script>
+</body>
+</html>
